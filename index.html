@@ -1,109 +1,573 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="M&B Prestige Event — Organisation, décoration et scénographie d'événements haut de gamme à Tlemcen.">
-  <title>M&B Prestige Event | Tlemcen</title>
-  <style>
-    :root{
-      --bg:#0d0d0d; --card:#151515; --gold:#d7b56d; --gold2:#f0d99a;
-      --text:#f7f4ed; --muted:#b7b1a5; --line:rgba(215,181,109,.25);
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--text);line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,92%);margin:auto}
-    header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(13,13,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    nav{height:74px;display:flex;align-items:center;justify-content:space-between}
-    .logo{font-size:22px;letter-spacing:2px;font-weight:bold}.logo span{color:var(--gold)}
-    .links{display:flex;gap:28px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase}
-    .links a:hover{color:var(--gold)}
-    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 10px;font-size:20px}
-    .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 0 80px;
-      background:radial-gradient(circle at 50% 30%,rgba(215,181,109,.13),transparent 38%),linear-gradient(180deg,#12110f,#0d0d0d)}
-    .eyebrow{color:var(--gold);font-family:Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;font-size:12px;margin-bottom:20px}
-    h1{font-size:clamp(48px,9vw,94px);line-height:.95;letter-spacing:2px;font-weight:500}
-    h1 em{color:var(--gold);font-style:normal}
-    .hero p{max-width:650px;margin:28px auto;color:var(--muted);font-size:18px}
-    .btn{display:inline-block;border:1px solid var(--gold);padding:13px 25px;color:#111;background:var(--gold);font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;border-radius:2px}
-    .btn.alt{background:transparent;color:var(--gold);margin-left:8px}
-    section{padding:95px 0}
-    .title{text-align:center;margin-bottom:45px}.title small{color:var(--gold);font-family:Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}.title h2{font-size:42px;font-weight:500;margin-top:8px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--card);border:1px solid var(--line);padding:30px;min-height:210px}
-    .num{color:var(--gold);font-family:Arial,sans-serif;font-size:12px}.card h3{font-size:25px;font-weight:500;margin:22px 0 10px}.card p{color:var(--muted);font-family:Arial,sans-serif;font-size:14px}
-    .about{background:#111;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .aboutbox{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-    .about h2{font-size:45px;font-weight:500}.about p{color:var(--muted);font-family:Arial,sans-serif;margin-top:18px}
-    .quote{padding:35px;border-left:2px solid var(--gold);background:rgba(215,181,109,.04);font-size:22px}
-    .contact{text-align:center}.contact p{color:var(--muted);font-family:Arial,sans-serif;margin:12px 0 28px}
-    footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-family:Arial,sans-serif;font-size:12px;text-align:center}
-    @media(max-width:720px){
-      .links{display:none;position:absolute;top:74px;left:0;right:0;background:#111;padding:20px;flex-direction:column;gap:16px}
-      .links.open{display:flex}.menu{display:block}.grid,.aboutbox{grid-template-columns:1fr}
-      .btn.alt{margin:10px 0 0}.title h2,.about h2{font-size:35px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>M&B Prestige Event | Organisation & Décoration</title>
+
+<meta name="description"
+content="M&B Prestige Event — Organisation, décoration et scénographie d'événements haut de gamme à Tlemcen.">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0b0b0b;
+  color:#f5f1e8;
+  font-family:Georgia,serif;
+  line-height:1.7;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(11,11,11,.94);
+  border-bottom:1px solid rgba(218,184,106,.25);
+  backdrop-filter:blur(10px);
+}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:20px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.logo span,
+.gold{
+  color:#d8b56a;
+}
+
+.menu{
+  display:flex;
+  gap:30px;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+.menu a:hover{
+  color:#d8b56a;
+}
+
+.menu-btn{
+  display:none;
+  border:1px solid #d8b56a;
+  background:none;
+  color:#d8b56a;
+  padding:10px 15px;
+  font-size:22px;
+}
+
+.hero{
+  min-height:100vh;
+  padding:170px 25px 100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    radial-gradient(circle at center,#242016 0%,#0b0b0b 55%);
+}
+
+.hero-content{
+  max-width:900px;
+}
+
+.location{
+  color:#d8b56a;
+  letter-spacing:7px;
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+.hero h1{
+  font-size:clamp(48px,9vw,100px);
+  line-height:1;
+  margin-bottom:35px;
+}
+
+.hero h1 span{
+  color:#d8b56a;
+}
+
+.hero p{
+  color:#c9c4b8;
+  font-size:20px;
+  max-width:750px;
+  margin:auto auto 45px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:16px 30px;
+  border:1px solid #d8b56a;
+  font-family:Arial,sans-serif;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.btn-primary{
+  background:#d8b56a;
+  color:#111;
+}
+
+.btn-secondary{
+  color:#d8b56a;
+}
+
+section{
+  padding:100px 25px;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title small{
+  color:#d8b56a;
+  letter-spacing:5px;
+  font-family:Arial,sans-serif;
+}
+
+.section-title h2{
+  font-size:45px;
+  margin-top:15px;
+}
+
+.section-title p{
+  color:#aaa;
+  max-width:650px;
+  margin:15px auto;
+}
+
+.services{
+  background:#101010;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.card{
+  padding:35px 28px;
+  border:1px solid rgba(216,181,106,.25);
+  background:#0d0d0d;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#d8b56a;
+}
+
+.icon{
+  font-size:35px;
+  margin-bottom:20px;
+}
+
+.card h3{
+  color:#d8b56a;
+  margin-bottom:12px;
+  font-size:23px;
+}
+
+.card p{
+  color:#aaa;
+  font-family:Arial,sans-serif;
+  font-size:15px;
+}
+
+.about{
+  text-align:center;
+}
+
+.about-text{
+  max-width:800px;
+  margin:auto;
+  color:#c9c4b8;
+  font-size:18px;
+}
+
+.gallery{
+  background:#101010;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.gallery-item{
+  height:260px;
+  border:1px solid rgba(216,181,106,.25);
+  background:
+    linear-gradient(135deg,#252016,#111);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#d8b56a;
+  font-size:20px;
+}
+
+.contact{
+  text-align:center;
+}
+
+.contact-box{
+  max-width:700px;
+  margin:auto;
+  padding:45px 25px;
+  border:1px solid rgba(216,181,106,.3);
+  background:#101010;
+}
+
+.contact-box p{
+  color:#bbb;
+  margin:12px 0 30px;
+}
+
+footer{
+  text-align:center;
+  padding:35px 20px;
+  border-top:1px solid rgba(216,181,106,.2);
+  color:#888;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+}
+
+@media(max-width:750px){
+
+  .menu-btn{
+    display:block;
+  }
+
+  .menu{
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    background:#0b0b0b;
+    flex-direction:column;
+    padding:25px;
+    border-bottom:1px solid #d8b56a;
+  }
+
+  .menu.active{
+    display:flex;
+  }
+
+  .grid,
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:55px;
+  }
+
+  .hero p{
+    font-size:17px;
+  }
+
+  .section-title h2{
+    font-size:35px;
+  }
+}
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="#accueil">M&B <span>PRESTIGE EVENT</span></a>
-      <button class="menu" aria-label="Menu">☰</button>
-      <div class="links">
-        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
-      </div>
+  <div class="nav">
+
+    <a href="#accueil" class="logo">
+      M&B <span>PRESTIGE EVENT</span>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav class="menu" id="menu">
+      <a href="#accueil">ACCUEIL</a>
+      <a href="#services">SERVICES</a>
+      <a href="#galerie">RÉALISATIONS</a>
+      <a href="#apropos">À PROPOS</a>
+      <a href="#contact">CONTACT</a>
     </nav>
+
   </div>
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
-  <div class="wrap">
-    <div class="eyebrow">Tlemcen · Algérie</div>
-    <h1>L'élégance<br><em>en événement.</em></h1>
-    <p>Organisation, décoration et scénographie d'événements haut de gamme. Nous transformons vos moments précieux en souvenirs inoubliables.</p>
-    <a class="btn" href="#contact">Parlons de votre projet</a>
-    <a class="btn alt" href="#services">Découvrir</a>
+  <div class="hero-content">
+
+    <div class="location">
+      TLEMCEN · ALGÉRIE
+    </div>
+
+    <h1>
+      L'élégance<br>
+      <span>en événement.</span>
+    </h1>
+
+    <p>
+      Organisation, décoration et scénographie d'événements haut de gamme.
+      Nous transformons vos moments précieux en souvenirs inoubliables.
+    </p>
+
+    <div class="buttons">
+      <a class="btn btn-primary" href="#contact">
+        PARLONS DE VOTRE PROJET
+      </a>
+
+      <a class="btn btn-secondary" href="#services">
+        DÉCOUVRIR
+      </a>
+    </div>
+
   </div>
 </section>
 
-<section id="services">
-  <div class="wrap">
-    <div class="title"><small>Notre savoir-faire</small><h2>Des événements d'exception</h2></div>
-    <div class="grid">
-      <article class="card"><span class="num">01</span><h3>Organisation</h3><p>Coordination complète de votre événement, de la préparation au dernier détail le jour J.</p></article>
-      <article class="card"><span class="num">02</span><h3>Décoration</h3><p>Décors élégants, tables raffinées, scénographie et ambiance personnalisée selon votre univers.</p></article>
-      <article class="card"><span class="num">03</span><h3>Prestige</h3><p>Solutions premium : véhicules, mobilier, accessoires et partenaires sélectionnés avec soin.</p></article>
+<section class="services" id="services">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>NOS SERVICES</small>
+      <h2>Un événement à votre image.</h2>
+      <p>
+        Une prise en charge élégante et personnalisée,
+        de la conception jusqu'au dernier détail.
+      </p>
     </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">💍</div>
+        <h3>Mariages</h3>
+        <p>
+          Organisation et coordination de votre mariage,
+          avec une attention particulière portée à chaque détail.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">✨</div>
+        <h3>Décoration</h3>
+        <p>
+          Création d'ambiances élégantes, décoration de tables,
+          espaces et scénographie sur mesure.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎉</div>
+        <h3>Événements</h3>
+        <p>
+          Anniversaires, fiançailles, cérémonies et événements privés
+          organisés avec raffinement.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚘</div>
+        <h3>Voitures Prestige</h3>
+        <p>
+          Mise à disposition de véhicules élégants pour accompagner
+          vos moments les plus importants.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Scénographie</h3>
+        <p>
+          Conception d'univers visuels uniques pour créer
+          une atmosphère mémorable.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">👑</div>
+        <h3>Organisation complète</h3>
+        <p>
+          Une prise en charge globale pour profiter pleinement
+          de votre événement sans stress.
+        </p>
+      </div>
+
+    </div>
+
   </div>
+
 </section>
 
 <section class="about" id="apropos">
-  <div class="wrap aboutbox">
-    <div><small style="color:var(--gold);font-family:Arial;letter-spacing:3px">M&B PRESTIGE EVENT</small><h2>Votre vision.<br>Notre signature.</h2><p>Basée à Tlemcen, M&B Prestige Event imagine des célébrations modernes, élégantes et entièrement personnalisées. Notre objectif : vous laisser profiter de votre journée pendant que nous maîtrisons chaque détail.</p></div>
-    <div class="quote">« Chaque événement mérite une mise en scène à la hauteur de son histoire. »</div>
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>À PROPOS</small>
+      <h2>M&B Prestige Event</h2>
+    </div>
+
+    <div class="about-text">
+      <p>
+        M&B Prestige Event est une agence spécialisée dans
+        l'organisation, la décoration et la scénographie
+        d'événements haut de gamme à Tlemcen et ses environs.
+      </p>
+
+      <br>
+
+      <p>
+        Notre mission est de créer des expériences élégantes,
+        personnalisées et mémorables, en accordant une attention
+        particulière à chaque détail.
+      </p>
+    </div>
+
   </div>
+
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="title"><small>Parlons-nous</small><h2>Votre prochain événement commence ici.</h2></div>
-    <p>Pour une demande de devis ou une prise de rendez-vous, contactez-nous directement.</p>
-    <a class="btn" href="https://wa.me/213000000000" target="_blank">WhatsApp</a>
-    <a class="btn alt" href="https://www.instagram.com/" target="_blank">Instagram</a>
+<section class="gallery" id="galerie">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>NOS RÉALISATIONS</small>
+      <h2>Des moments d'exception.</h2>
+      <p>
+        Une sélection de nos univers décoratifs et événements.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        Mariage<br>Prestige
+      </div>
+
+      <div class="gallery-item">
+        Décoration<br>Élégante
+      </div>
+
+      <div class="gallery-item">
+        Scénographie<br>Sur mesure
+      </div>
+
+      <div class="gallery-item">
+        Table<br>Prestige
+      </div>
+
+      <div class="gallery-item">
+        Cérémonie<br>Élégante
+      </div>
+
+      <div class="gallery-item">
+        Événement<br>Privé
+      </div>
+
+    </div>
+
   </div>
+
 </section>
+
+<section class="contact" id="contact">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>CONTACT</small>
+      <h2>Créons votre événement.</h2>
+    </div>
+
+    <div class="contact-box">
+
+      <p>
+        Vous préparez un mariage, une cérémonie ou un événement privé ?
+        Parlons de votre projet.
+      </p>
+
+      <!-- Remplace le numéro par ton vrai numéro WhatsApp -->
+      <a class="btn btn-primary"
+         href="https://wa.me/213XXXXXXXXX"
+         target="_blank">
+        CONTACTER SUR WHATSAPP
+      </a>
+
+      <br><br>
+
+      <a class="btn btn-secondary"
+         href="https://instagram.com/"
+         target="_blank">
+        INSTAGRAM
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
 </main>
 
-<footer>© 2026 M&B Prestige Event · Tlemcen, Algérie</footer>
+<footer>
+  © 2026 M&B Prestige Event — Tlemcen, Algérie
+</footer>
+
 <script>
-  const menu=document.querySelector('.menu'), links=document.querySelector('.links');
-  menu.addEventListener('click',()=>links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
 </script>
+
 </body>
 </html>
